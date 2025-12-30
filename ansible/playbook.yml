@@ -1,0 +1,22 @@
+---
+- name: Configure DHCP Server
+  hosts: dhcp
+  become: yes
+
+  tasks:
+    - name: Install DHCP server
+      apt:
+        name: isc-dhcp-server
+        state: present
+        update_cache: yes
+
+    - name: Configure DHCP
+      template:
+        src: dhcpd.conf.j2
+        dest: /etc/dhcp/dhcpd.conf
+
+    - name: Enable DHCP service
+      service:
+        name: isc-dhcp-server
+        state: restarted
+        enabled: yes
